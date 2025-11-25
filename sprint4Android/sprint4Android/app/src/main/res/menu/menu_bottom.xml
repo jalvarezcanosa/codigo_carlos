@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Menú que utiliza la BottomNavigationView.
+
+    Cada <item> representa una pestaña de la barra inferior.
+    IMPORTANTE:
+    - El android:id de cada ítem coincide con el id de un destino del nav_graph (nav.xml).
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Opción de navegación al fragmento de Catálogo.
+        - El id "catalog" es el mismo que el fragment del nav_graph.
+    -->
+    <item
+        android:id="@+id/catalog"
+        android:icon="@drawable/icon_catalog"
+        android:title="Catálogo" />
+
+    <!-- Opción de navegación al fragmento de Acerca de -->
+    <item
+        android:id="@+id/about"
+        android:icon="@drawable/icon_about"
+        android:title="Acerca de" />
+
+    <!-- Opción de navegación al fragmento de Detalle -->
+    <item
+        android:id="@+id/detail"
+        android:icon="@drawable/icon_detail"
+        android:title="Detalle" />
+</menu>

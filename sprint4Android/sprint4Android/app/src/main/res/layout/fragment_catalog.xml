@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout del fragmento de Catálogo.
+
+    Contiene:
+    - Un botón para navegar a una Activity (DetailActivity).
+    - Un botón para navegar a otro Fragment (DetailFragment).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".CatalogFragment">
+
+    <!--
+        Botón que navegará al DetailFragment usando Navigation Component.
+        (Se activa en CatalogFragment con Navigation.findNavController(...))
+    -->
+    <Button
+        android:id="@+id/button_detail_fragment2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="80dp"
+        android:text="Navegar al fragment" />
+
+    <!--
+        Botón que abrirá la DetailActivity mediante un Intent explícito.
+    -->
+    <Button
+        android:id="@+id/button_detail_fragment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="20dp"
+        android:text="Navegar a la activity" />
+
+</FrameLayout>

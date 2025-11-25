@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout de la MainActivity.
+
+    Es el "contenedor" principal:
+    - Arriba: un NavHostFragment donde se van cargando los fragments.
+    - Abajo: una BottomNavigationView (barra de navegación inferior).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!--
+        FragmentContainerView que actúa como NavHostFragment.
+
+        Claves:
+        - android:name indica que este contenedor aloja un NavHostFragment.
+        - app:navGraph enlaza con el grafo de navegación (nav.xml).
+        - app:defaultNavHost="true" hace que este sea el host de navegación por defecto
+          (por ejemplo, para manejar el botón "back").
+    -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_hostfragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavigationView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navGraph="@navigation/nav" />
+
+    <!--
+        Barra de navegación inferior (BottomNavigationView).
+
+        - app:menu indica qué menú XML va a usar (menu_bottom.xml).
+        - Cada ítem de ese menú se asociará a un destino del nav_graph
+          por su id (catalog, about, detail).
+    -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/menu_bottom" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

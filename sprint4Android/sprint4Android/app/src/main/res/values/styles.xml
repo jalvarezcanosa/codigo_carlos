@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        Estilo para dar forma circular a una ShapeableImageView.
+
+        Claves:
+        - cornerFamily "rounded": indica que las esquinas son redondeadas.
+        - cornerSize "50%": si todas las esquinas tienen el 50% del tamaño,
+          el resultado es un círculo perfecto (si el ancho y alto son iguales).
+    -->
+    <style name="CircleImageShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

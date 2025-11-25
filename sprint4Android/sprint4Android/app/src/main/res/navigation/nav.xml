@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Grafo de navegación (Navigation Component).
+
+    Aquí definimos:
+    - Qué fragments forman parte de la navegación.
+    - Cuál es el destino inicial (startDestination).
+    - Qué acciones de navegación existen entre ellos.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav"
+    app:startDestination="@id/catalog">
+
+    <!--
+        Fragment de Catálogo.
+        - Es el destino inicial de la app (startDestination).
+        - Tiene una acción que navega hacia el fragment de Detalle.
+    -->
+    <fragment
+        android:id="@+id/catalog"
+        android:name="com.example.mycatalog.CatalogFragment"
+        tools:layout="@layout/fragment_catalog">
+
+        <!--
+            Acción desde CatalogFragment hacia DetailFragment.
+            - El id se usa en el código: R.id.action_catalog_to_detail
+            - app:destination apunta al fragment de destino (detail).
+        -->
+        <action
+            android:id="@+id/action_catalog_to_detail"
+            app:destination="@id/detail" />
+    </fragment>
+
+    <!-- Fragment de Acerca de -->
+    <fragment
+        android:id="@+id/about"
+        android:name="com.example.mycatalog.AboutFragment"
+        tools:layout="@layout/fragment_about" />
+
+    <!-- Fragment de Detalle -->
+    <fragment
+        android:id="@+id/detail"
+        android:name="com.example.mycatalog.DetailFragment"
+        tools:layout="@layout/fragment_detail" />
+
+</navigation>
